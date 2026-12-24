@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ValoShop: tu tienda diaria de VALORANT en Android</title>
+<meta name="description" content="Consulta tu tienda diaria de VALORANT, explora skins y guarda favoritas. Disponible para Android.">
+<meta name="theme-color" content="#e8e9f2">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjx0aXRsZT5WYWxvU2hvcDwvdGl0bGU+PHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgZmlsbD0iI2MxZmYzOSIvPjxwYXRoIGZpbGw9IiMxMDBkMWIiIGQ9Ik0xMDMgMjQ2aDIwNGwxNTQgMzI3IDE4NC0zNzhoMjE0TDUxMiA4NTBIMzc5eiBNNzg4IDQ3MWgxNTRMNzc4IDc4OEg2MjV6Ii8+PC9zdmc+" type="image/svg+xml">
+<style>
+@font-face{font-family:VS;src:url("./title.woff2") format("woff2");font-display:swap}
+:root{--ink:#201d33;--soft:#514d68;--bg:#e8e9f2;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:1.125rem/1.5 system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.sky{position:fixed;inset:-20%;z-index:-1;filter:blur(50px);pointer-events:none}
+.sky i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.sky i:nth-child(1){background:#c3b5f2;top:5%;left:0}
+.sky i:nth-child(2){background:#b4e3d8;top:35%;right:0;animation-delay:-6s}
+.sky i:nth-child(3){background:#e2f3ae;bottom:0;left:15%;animation-delay:-12s}
+@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+.wrap{width:min(100% - 32px,1000px);margin-inline:auto}
+.glass{background:linear-gradient(135deg,#ffffff8c,#ffffff33 45%,#ffffff66);border:1px solid #ffffffb3;backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 2px 1px #fff,inset 0 -10px 24px #ffffff66,0 18px 40px #3a2f6b22}
+header{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 18px 8px 8px;border-radius:99px;width:fit-content!important;font-weight:800}
+header img{width:36px;border-radius:50%}
+h1,h2{font-family:VS,"Arial Black",system-ui,sans-serif;font-weight:900;letter-spacing:-.04em}
+.hero{text-align:center;padding:28px 0 40px;container-type:inline-size}
+h1{line-height:.92;font-size:clamp(3rem,21cqw,11rem)}
+h1 span{display:block}
+h1 .v{font-size:.82em;letter-spacing:-.065em}
+.lead{color:var(--soft);max-width:32ch;margin:16px auto 22px}
+.btn{display:block;max-width:420px;margin:auto;padding:19px 16px;border-radius:99px;background:#201d33e8;color:#fff;font-size:1.25rem;font-weight:800;text-decoration:none;box-shadow:inset 0 2px 2px #ffffff66,inset 0 -8px 16px #8f7fd066,0 14px 30px #3a2f6b44;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+a:focus-visible{outline:3px solid #5b45c4;outline-offset:4px}
+#tt{display:none;margin-top:12px;font-weight:700;font-size:1rem}
+.stage{margin-top:34px;border-radius:48px;padding:32px 16px;display:grid;place-items:center;min-height:260px}
+.stage img{width:108%;max-width:108%;max-height:420px;object-fit:contain;filter:drop-shadow(0 24px 22px #3a2f6b55);transform:rotate(-6deg)}
+section{border-radius:36px;padding:30px 24px;margin-bottom:16px}
+h2{font-size:clamp(2.2rem,11vw,4rem);line-height:.98;margin-bottom:16px}
+ol{padding-left:1.2em}
+li{margin-bottom:8px}
+.bmc{display:inline-block;margin-top:18px;padding:15px 24px;border-radius:99px;background:#d5f88a;color:var(--ink);font-weight:800;text-decoration:none;box-shadow:inset 0 2px 2px #fff,0 10px 24px #6d941633}
+footer{font-size:1rem;color:var(--soft);padding:24px 0 32px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap glass"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjx0aXRsZT5WYWxvU2hvcDwvdGl0bGU+PHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgZmlsbD0iI2MxZmYzOSIvPjxwYXRoIGZpbGw9IiMxMDBkMWIiIGQ9Ik0xMDMgMjQ2aDIwNGwxNTQgMzI3IDE4NC0zNzhoMjE0TDUxMiA4NTBIMzc5eiBNNzg4IDQ3MWgxNTRMNzc4IDc4OEg2MjV6Ii8+PC9zdmc+" alt="">ValoShop</header>
+<main class="wrap">
+ <div class="hero">
+  <h1><span>Tu tienda</span><span class="v">VALORANT</span></h1>
+  <p class="lead">Mira la tienda diaria, explora skins y guarda tus favoritas desde el móvil.</p>
+  <a class="btn" href="https://github.com/fulanitoivan/valoshop/releases/latest/download/ValoShop.apk" download="ValoShop.apk">Descargar para Android</a>
+  <p id="tt">¿No descarga desde TikTok? Abre el menú ⋯ y elige «Abrir en el navegador».</p>
+  <div class="stage glass"><img src="./marshal.png" alt="Skin del rifle Marshal de VALORANT" onerror="this.parentNode.remove()"></div>
+ </div>
+ <section class="glass">
+  <h2>Instálala</h2>
+  <ol>
+   <li>Toca «Descargar para Android».</li>
+   <li>Abre el archivo descargado.</li>
+   <li>Si Android lo pide, permite instalar desde tu navegador. Después puedes volver a desactivarlo.</li>
+  </ol>
+ </section>
+ <section class="glass">
+  <h2>¿Tienes iPhone?</h2>
+  <p>Por ahora, ValoShop solo está disponible para Android. Si la quieres en iOS, puedes apoyar su lanzamiento.</p>
+  <a class="bmc" href="https://buymeacoffee.com/valoshop" target="_blank" rel="noopener">Apoyar el lanzamiento en iOS</a>
+ </section>
+ <section class="glass">
+  <h2>¿Algo falla?</h2>
+  <p>Si encuentras un bug o algo mal hecho, cuéntanoslo para poder arreglarlo.</p>
+  <a class="bmc" href="mailto:valoshop.app@gmail.com?subject=Fallo%20en%20ValoShop&amp;body=%C2%BFQu%C3%A9%20ha%20pasado%3F%0A%0A%C2%BFQu%C3%A9%20esperabas%20que%20pasara%3F%0A%0AModelo%20de%20m%C3%B3vil%20y%20versi%C3%B3n%20de%20Android%3A%0A%0A%28Si%20puedes%2C%20adjunta%20una%20captura.%20No%20incluyas%20contrase%C3%B1as.%29">Reportar un fallo</a>
+  <p>Si el botón no abre tu correo, copia la dirección y escríbenos:</p>
+  <p><strong id="mail" style="user-select:all;overflow-wrap:anywhere">valoshop.app@gmail.com</strong></p>
+  <button type="button" class="bmc" id="copy" style="border:0;font:inherit;font-weight:800;cursor:pointer">Copiar correo</button>
+ </section>
+</main>
+<footer class="wrap">
+ <p>ValoShop es una app independiente, no afiliada ni respaldada por Riot Games. VALORANT es una marca de Riot Games.</p>
+</footer>
+<script>
+if(/tiktok|musical_ly|bytedance/i.test(navigator.userAgent))document.getElementById('tt').style.display='block';
+document.getElementById('copy').onclick=async function(){
+ const m=document.getElementById('mail');
+ try{await navigator.clipboard.writeText(m.textContent);this.textContent='Correo copiado'}
+ catch(e){getSelection().selectAllChildren(m);let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  this.textContent=ok?'Correo copiado':'Mantén pulsada la dirección para copiarla'}
+};
+</script>
+</body>
+</html>
